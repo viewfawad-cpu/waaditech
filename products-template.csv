@@ -1,8 +1,17 @@
-name,price,old_price,category,brand,image,tag,show
-Foldable Phone Duo,3999,,Smartphones,Apple,,NEW,yes
-Smartphone Pro 5G,1499,1799,Smartphones,Samsung,,,yes
-Wireless Headphones,349,,Audio,Sony,,NEW,yes
-Wireless Earbuds,149,199,Audio,JBL,,,yes
-Smart Watch Series,299,,Smart Watches,Xiaomi,,NEW,yes
-PlayStation 5 Console,1899,,Gaming,Sony,,NEW,yes
-Fast Charger 65W,79,99,Accessories,Anker,,,yes
+name,price,old_price,category,brand,image,image2,colors,tag,show
+Foldable Phone Duo,3999,,Smartphones,Apple,https://res.cloudinary.com/demo/image/upload/cld-sample.jpg,https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg,#222222|#c9c9c9,NEW,yes
+Smartphone Pro 5G,1499,1799,Smartphones,Samsung,https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg,https://res.cloudinary.com/demo/image/upload/cld-sample-3.jpg,#222222|#0b57c9|#ffffff,,yes
+Wireless Headphones,349,,Audio,Sony,https://res.cloudinary.com/demo/image/upload/cld-sample-3.jpg,https://res.cloudinary.com/demo/image/upload/cld-sample-4.jpg,#222222|#7c5cff,NEW,yes
+Wireless Earbuds,149,199,Audio,JBL,https://res.cloudinary.com/demo/image/upload/cld-sample-4.jpg,https://res.cloudinary.com/demo/image/upload/cld-sample.jpg,#ffffff|#222222,,yes
+Smart Watch Series,299,,Smart Watches,Xiaomi,https://res.cloudinary.com/demo/image/upload/cld-sample.jpg,https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg,#222222|#07b8c0,NEW,yes
+Smart Band,129,179,Smart Watches,Xiaomi,https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg,https://res.cloudinary.com/demo/image/upload/cld-sample-3.jpg,,,yes
+Game Console,1899,,Gaming,Sony,https://res.cloudinary.com/demo/image/upload/cld-sample-3.jpg,https://res.cloudinary.com/demo/image/upload/cld-sample-4.jpg,#ffffff,NEW,yes
+Game Controller,249,,Gaming,Sony,https://res.cloudinary.com/demo/image/upload/cld-sample-4.jpg,https://res.cloudinary.com/demo/image/upload/cld-sample.jpg,#ffffff|#222222|#0b57c9,,yes
+Fast Charger 65W,79,99,Accessories,Anker,,,#ffffff,,yes
+Power Bank 20000mAh,119,,Accessories,Anker,,,#222222,,yes
+Bluetooth Speaker,199,,Audio,JBL,,,#222222|#d93636,NEW,yes
+Phone Case,39,,Accessories,Baseus,,,#222222|#0b57c9|#ffffff,,yes
+Gaming Headset,229,299,Gaming,Logitech,,,#222222,,yes
+USB-C Cable 2m,29,,Accessories,Baseus,,,#222222|#ffffff,,yes
+Wireless Mouse,59,,Accessories,Logitech,,,#222222|#ffffff,,yes
+Laptop Stand,89,,Accessories,HP,,,,,yes

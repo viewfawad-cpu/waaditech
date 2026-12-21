@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,52 +9,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("wt_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
-:root{--ink:#111;--mut:#6b6b6b;--soft:#efefef;--soft2:#e3e3e3;--blue:#0b57c9;--teal:#07b8c0;--wa:#25d366}
+:root{--bg:#fff;--ink:#111;--mut:#6b6b6b;--soft:#efefef;--soft2:#e2e2e2;--line:#e6e6e6;--teal:#07b8c0;--blue:#0b57c9;--wa:#25d366}
+[data-theme=dark]{--bg:#0f1218;--ink:#eceef2;--mut:#9aa1ad;--soft:#1b2029;--soft2:#262d3a;--line:#2a303c}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-weight:300;color:var(--ink);background:#fff;font-size:15px;line-height:1.5}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-weight:300;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;transition:background .3s,color .3s}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit;color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+[hidden]{display:none!important}
 
-/* ---- top bar ---- */
-.top{background:var(--soft);font-size:12.5px;font-weight:400;color:#333;height:36px}
+/* ---- top bar (dark grey) ---- */
+.top{background:#2b2e33;font-size:12px;font-weight:400;color:#e8e8e8;height:30px}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:center;position:relative}
 .msgs{position:relative;height:100%;width:100%;max-width:760px;text-align:center}
 .msgs span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:.5s}
 .msgs span.on{opacity:1;transform:none}
 .soc{position:absolute;right:28px;top:0;height:100%;display:flex;gap:16px;align-items:center}
-.soc a{color:#8a8a8a;display:flex;transition:.2s}.soc a:hover{color:#2b2b2b}
-.soc svg{width:15px;height:15px;fill:currentColor}
+.soc a{color:#b4bac2;display:flex;transition:.2s}.soc a:hover{color:var(--teal)}
+.soc svg{width:19px;height:19px;fill:currentColor}
+.sw{width:34px;height:18px;border-radius:20px;background:#555b64;position:relative;transition:.25s;margin-left:6px}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.25s}
+[data-theme=dark] .sw{background:var(--teal)}[data-theme=dark] .sw::after{left:18px}
+.tg{display:flex;align-items:center;gap:6px;color:#b4bac2}
+.tg svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
 
 /* ---- header ---- */
-header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #eee}
-.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
-.hd nav{display:flex;gap:28px;align-items:center;height:100%}
-.hd nav>a,.hd nav .dd>a{font-size:14.5px;font-weight:400;display:flex;align-items:center;height:100%;gap:5px}
-.hd nav>a:hover,.dd:hover>a,.ic:hover{color:var(--blue)}
+header{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px;gap:20px}
+.hd nav{display:flex;gap:26px;align-items:center;height:100%}
+.hd nav>a,.hd nav .dd>a{font-size:14.5px;font-weight:400;display:flex;align-items:center;height:100%;gap:5px;transition:color .2s}
+.hd nav>a:hover,.dd:hover>a,.ic:hover,.lg:hover{color:var(--teal)}
 .dd{position:relative;height:100%}
 .dd>a svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2}
-.menu{position:absolute;top:100%;left:-22px;background:#fff;min-width:230px;padding:14px 0;border:1px solid #eee;box-shadow:0 14px 30px rgba(0,0,0,.08);opacity:0;visibility:hidden;transform:translateY(6px);transition:.22s}
+.menu{position:absolute;top:100%;left:-22px;background:var(--bg);min-width:240px;padding:12px 0;border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.1);opacity:0;visibility:hidden;transform:translateY(6px);transition:.22s;border-radius:0 0 10px 10px;max-height:70vh;overflow:auto}
 .dd:hover .menu{opacity:1;visibility:visible;transform:none}
-.menu a{display:block;padding:8px 24px;font-size:14px;font-weight:400;color:#333}
-.menu a:hover{background:var(--soft);color:var(--blue)}
-.menu hr{border:0;border-top:1px solid #eee;margin:8px 0}
+.menu a{display:block;padding:8px 24px;font-size:14px;font-weight:400}
+.menu a:hover{background:var(--soft);color:var(--teal)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:8px 0}
 .logo{display:flex;justify-content:center}
-.logo img{height:50px;width:auto;display:block}
-.right{display:flex;gap:22px;justify-content:flex-end;align-items:center}
-.ic{position:relative;display:inline-flex;font-size:14.5px;font-weight:400}
-.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.logo img{height:52px;width:auto}
+.logo .ld{display:none}[data-theme=dark] .logo .ld{display:block}[data-theme=dark] .logo .ll{display:none}
+.right{display:flex;gap:18px;justify-content:flex-end;align-items:center}
+.sbar{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:40px;padding:3px 3px 3px 16px;width:250px;background:var(--bg);transition:.2s}
+.sbar:focus-within{border-color:var(--teal)}
+.sbar input{border:0;outline:0;background:none;flex:1;min-width:0;font-size:13.5px;font-weight:300}
+.sbar input::placeholder{color:#8b8d99}
+.sbar button{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;flex:none}
+.sbar button svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+.lg{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:400;white-space:nowrap;transition:color .2s}
+.lg svg{width:28px;height:28px;stroke:var(--teal);fill:none;stroke-width:1.5}
+.ic{position:relative;display:inline-flex}
+.ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
 .cnt{position:absolute;top:-8px;right:-10px;font-size:11px;color:var(--teal);font-weight:600}
 .burger{display:none}
+.mob{display:none;border-top:1px solid var(--line);padding:14px 16px 20px;background:var(--bg);max-height:75vh;overflow:auto}
+.mob.open{display:block}
+.mob h5{font-weight:500;font-size:12px;letter-spacing:.08em;color:var(--mut);margin:14px 0 4px;text-transform:uppercase}
+.mob a{display:block;padding:7px 0;font-size:15px}
+.mob .sbar{width:100%;margin-bottom:6px}
 
-/* ---- hero slider (full width) ---- */
+/* ---- hero slider ---- */
 .hero{position:relative;width:100%;aspect-ratio:1920/800;max-height:800px;overflow:hidden;background:#f4f4f6}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s;display:block}
 .slide.on{opacity:1;z-index:1}
 .slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s}
 .hero:hover .arrow{opacity:1}.arrow:hover{background:#fff}
 .arrow svg{width:18px;height:18px;stroke:#111;fill:none;stroke-width:2}
 .arrow.l{left:18px}.arrow.r{right:18px}
@@ -62,82 +85,141 @@ header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid 
 .dots i{width:10px;height:10px;border-radius:50%;background:rgba(120,120,120,.45);cursor:pointer;transition:.2s}
 .dots i.on{background:var(--teal);transform:scale(1.15)}
 
-/* ---- sections ---- */
-section{padding:64px 0}
-.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px;flex-wrap:wrap;gap:10px}
-.sh h2{font-weight:300;font-size:30px;letter-spacing:-.01em}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.cat{background:var(--soft);aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:.25s;position:relative;overflow:hidden}
-.cat:hover{background:var(--soft2)}
-.cat svg{width:86px;height:86px;transition:.3s}.cat:hover svg{transform:scale(1.08)}
-.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.4s}.cat:hover img{transform:scale(1.05)}
-.cat span{font-size:16px;font-weight:400;position:relative}
-.cat.has-img span{position:absolute;left:18px;bottom:16px;background:#fff;padding:6px 14px;font-size:14px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{padding:8px 18px;background:var(--soft);font-size:13.5px;font-weight:400;transition:.2s}
-.tabs button:hover{background:var(--soft2)}
-.tabs button.on{background:#111;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.card .im{background:var(--soft);aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:.25s}
+/* ---- tagline ---- */
+.tagline{text-align:center;padding:64px 0 10px}
+.tagline h2{font-size:46px;font-weight:600;letter-spacing:-.02em;line-height:1.15;background:linear-gradient(90deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.tagline p{margin-top:10px;font-size:19px;font-weight:300;color:var(--mut)}
+
+/* ---- section titles ---- */
+section{padding:56px 0}
+.st{text-align:center;font-weight:300;font-size:21px;letter-spacing:.01em;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.back{display:block;margin:-20px auto 24px;font-size:13px;color:var(--mut);text-decoration:underline}
+.back:hover{color:var(--teal)}
+
+/* ---- categories (centered rows of 4) ---- */
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.cat{width:calc((100% - 66px)/4);text-align:center}
+.cat .tile{background:var(--soft);aspect-ratio:1/1;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:background .25s}
+.cat:hover .tile{background:var(--soft2)}
+.cat .tile svg{width:46%;height:46%;transition:transform .3s}.cat:hover .tile svg{transform:scale(1.1)}
+.cat .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .5s}
+.cat .tile img.h{opacity:0}.cat:hover .tile img.h{opacity:1}.cat:hover .tile img{transform:scale(1.04)}
+.cat span{display:block;margin-top:12px;font-size:15px;font-weight:400;transition:color .2s}.cat:hover span{color:var(--teal)}
+
+/* ---- products ---- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 22px}
+.card .im{background:var(--soft);aspect-ratio:1/1.12;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:background .25s}
 .card:hover .im{background:var(--soft2)}
-.card .im img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .35s}
-.card .im svg.p{width:56%;height:56%;transition:transform .35s}
-.card:hover .im img,.card:hover .im svg.p{transform:scale(1.06)}
-.tag{position:absolute;top:12px;left:12px;background:#111;color:#fff;font-size:11px;font-weight:500;padding:3px 9px;letter-spacing:.06em}
-.tag.sale{background:#d33}
-.add{position:absolute;left:12px;right:12px;bottom:-52px;background:var(--wa);color:#fff;padding:11px;text-align:center;font-size:13.5px;font-weight:400;transition:.3s}
-.card:hover .add{bottom:12px}
-.meta{margin-top:12px}
-.meta .b{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
-.meta .n{font-size:14.5px;font-weight:400}
-.price{font-size:14.5px;margin-top:2px;font-weight:400}
-.price s{color:var(--mut);margin-right:6px;font-weight:300}
-.count{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
-.more{display:block;margin:12px auto 0;width:100%;max-width:100%;padding:16px;border-top:1px solid #e6e6e6;font-weight:400;font-size:14px}
-.more:hover{color:var(--blue)}
-.note{padding:40px;text-align:center;color:var(--mut);grid-column:1/-1}
-.sale-band{background:#101826;color:#fff;padding:58px 0}
-.sale-band .in{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.sale-band h2{font-weight:300;font-size:36px}
-.sale-band h2 span{background:linear-gradient(90deg,#3d8bff,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:500}
-.sale-band p{color:#aab;margin-top:6px}
-.btn{display:inline-block;background:#fff;color:#111;padding:12px 28px;font-size:14px;font-weight:400;transition:.2s}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:9%;transition:opacity .4s,transform .4s}
+[data-theme=light] .card .im img{mix-blend-mode:multiply}
+.card .im img.i2{opacity:0}.card:hover .im.two img.i2{opacity:1}.card:hover .im.two img.i1{opacity:0}
+.card .im svg.p{width:52%;height:52%}
+.pills{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
+.pill{background:#fff;font-size:13px;font-weight:400;padding:3px 13px;border-radius:30px;color:var(--teal);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.pill.sale{color:#d93636}
+.add{position:absolute;left:50%;bottom:-56px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:11px 26px;border-radius:40px;font-size:13.5px;font-weight:400;white-space:nowrap;box-shadow:0 6px 16px rgba(7,184,192,.35);transition:.3s;z-index:2}
+.add:hover{background:#05a1a8}
+.card:hover .add{bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:14px}
+.n{font-size:15.5px;font-weight:300;color:var(--mut);line-height:1.35}
+.brand{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:12px}
+.brand+.row{margin-top:2px}
+.fav{flex:none;display:flex;padding-top:2px}
+.fav svg{width:21px;height:21px;stroke:#8d8d93;fill:none;stroke-width:1.5;transition:.2s}
+.fav:hover svg{stroke:var(--teal)}
+.fav.on svg{fill:var(--teal);stroke:var(--teal)}
+.price{font-size:15.5px;margin-top:4px;font-weight:400}
+.price s{color:var(--mut);margin-right:8px;font-weight:300}
+.cols{display:flex;gap:9px;margin-top:12px}
+.cols i{width:21px;height:21px;border-radius:50%;border:1px solid rgba(128,128,128,.35)}
+.count{text-align:center;color:var(--mut);font-size:13px;margin-top:44px}
+.more{display:block;margin:14px auto 0;padding:11px 38px;border:1.5px solid var(--line);border-radius:40px;font-weight:400;font-size:14px;transition:.2s}
+.more:hover{border-color:var(--teal);color:var(--teal)}
+.note{padding:50px;text-align:center;color:var(--mut);grid-column:1/-1}
+
+/* ---- sale band ---- */
+.sale-band{min-height:200px;display:flex;align-items:center;color:#fff;background:linear-gradient(120deg,#0a2a63,#0b57c9 55%,#07b8c0);position:relative;overflow:hidden}
+.sale-band .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.sale-band .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.1))}
+.sale-band .in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;width:100%;padding-top:28px;padding-bottom:28px}
+.sale-band h2{font-weight:300;font-size:36px;line-height:1.15}
+.sale-band h2 b{font-weight:600;color:#7ff3f7}
+.sale-band p{opacity:.9;margin-top:6px}
+.btn{display:inline-block;background:#fff;color:#111;padding:12px 30px;border-radius:40px;font-size:14px;font-weight:400;transition:.2s}
 .btn:hover{background:var(--teal);color:#fff}
-.brands{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
-.brands div{background:var(--soft);height:84px;display:flex;align-items:center;justify-content:center;font-weight:500;letter-spacing:.14em;color:#666;font-size:14px;transition:.25s}
-.brands div:hover{background:var(--soft2);color:#222}
-.brands img{max-width:70%;max-height:46px;object-fit:contain;mix-blend-mode:multiply}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
-.feat svg{width:44px;height:44px;stroke:var(--teal);fill:none;stroke-width:1.4;margin-bottom:12px}
-.feat h3{font-weight:500;font-size:17px;margin-bottom:6px}
-.feat p{color:var(--mut);font-size:14px}
-footer{background:#f6f6f6;padding:56px 0 24px;margin-top:20px}
-.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
-footer h4{font-weight:500;margin-bottom:12px}
-footer li{list-style:none;color:var(--mut);margin-bottom:7px;font-size:14px}
-footer .flogo img{height:64px;margin-bottom:12px}
-.copy{border-top:1px solid #e3e3e3;margin-top:36px;padding-top:18px;font-size:12.5px;color:var(--mut);text-align:center}
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--wa);color:#fff;border-radius:50px;padding:13px 20px;display:flex;gap:9px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:14px;font-weight:400}
-.wa-float svg{width:22px;height:22px;fill:#fff}
-.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:100%;height:100%;background:#fff;z-index:100;transition:.35s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+
+/* ---- brands ---- */
+.brands{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.brands a{width:calc((100% - 108px)/7);height:84px;background:var(--soft);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:500;letter-spacing:.1em;color:var(--mut);font-size:13px;transition:.25s;text-transform:uppercase}
+.brands a:hover{background:var(--soft2);color:var(--teal)}
+.brands img{max-width:68%;max-height:44px;object-fit:contain}
+[data-theme=light] .brands img{mix-blend-mode:multiply}
+
+/* ---- store ---- */
+.store img.photo{width:100%;display:block;border-radius:14px;aspect-ratio:1920/600;object-fit:cover}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px;align-items:start}
+.sgrid h3{font-weight:500;font-size:30px;letter-spacing:-.01em;margin-bottom:12px}
+.sgrid p{color:var(--mut);margin-bottom:12px}
+.addr{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;background:linear-gradient(90deg,var(--blue),var(--teal));color:#fff;border-radius:40px;padding:14px 22px;font-weight:400;font-size:14.5px;text-align:center}
+.addr svg{width:20px;height:20px;fill:#fff;flex:none}
+.map{border-radius:14px;overflow:hidden;position:relative;background:var(--soft)}
+.map iframe{width:100%;height:340px;border:0;display:block}
+.map em{position:absolute;left:12px;top:12px;background:#fff;color:#111;font-style:normal;font-size:12.5px;font-weight:500;padding:4px 14px;border-radius:30px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+
+/* ---- page view ---- */
+.pageview{padding:56px 0;min-height:50vh;max-width:860px}
+.pageview h1{font-weight:300;font-size:34px;margin-bottom:18px}
+.pageview p{margin-bottom:14px;color:var(--mut);font-size:16px}
+.pageview ul{margin:0 0 14px 22px;color:var(--mut)}
+.pageview .btn{background:var(--teal);color:#fff}
+.form{display:grid;gap:12px;max-width:380px;margin-top:10px}
+.form input{border:1.5px solid var(--line);background:none;border-radius:40px;padding:12px 18px}
+
+/* ---- footer ---- */
+footer{background:linear-gradient(135deg,#0a3a8c,#0b57c9 60%,#0aa7b3);color:#fff;margin-top:30px}
+.fg{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.15fr 1.4fr;gap:34px;padding:56px 0 40px}
+footer h4{font-weight:500;font-size:16px;letter-spacing:.04em;margin-bottom:16px;text-transform:uppercase}
+footer li{list-style:none;margin-bottom:9px;font-size:14px;opacity:.92}
+footer li a{transition:.2s}footer li a:hover{color:#8ff5f9;padding-left:4px}
+footer .flogo img{height:62px;margin-bottom:14px;background:#fff;border-radius:10px;padding:6px 12px}
+footer .about{font-size:13.5px;line-height:1.7;opacity:.92}
+footer .ct b{font-weight:600;display:block;margin-top:12px;font-size:13.5px}
+footer .ct b:first-of-type{margin-top:0}
+footer .ct span{display:block;font-size:14px;opacity:.95}
+.bar{border-top:1px solid rgba(255,255,255,.2);padding:18px 0;font-size:13px}
+.bar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.wa-float{position:fixed;right:22px;bottom:96px;z-index:60;background:var(--wa);width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:fl 3s ease-in-out infinite}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:100%;height:100%;background:var(--bg);z-index:100;transition:.35s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
 .drawer.open{right:0}
-.dh{padding:20px 24px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;font-size:18px}
+.dh{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:18px}
 .db{flex:1;overflow:auto;padding:12px 24px}
-.li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f0f0;gap:10px}
+.li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
 .li button{color:#d33;font-size:12px}
-.df{padding:20px 24px;border-top:1px solid #eee}
+.df{padding:20px 24px;border-top:1px solid var(--line)}
 .df .tot{display:flex;justify-content:space-between;margin-bottom:12px;font-weight:500}
-.df a{display:block;background:var(--wa);color:#fff;text-align:center;padding:13px;font-weight:400}
+.df a{display:block;background:linear-gradient(90deg,var(--blue),var(--teal));color:#fff;text-align:center;padding:13px;border-radius:40px;font-weight:400}
 .empty{color:var(--mut);padding:30px 0;text-align:center}
+
+@media(max-width:1100px){.sbar{width:190px}.hd nav{gap:18px}}
 @media(max-width:900px){
- .grid,.cats{grid-template-columns:repeat(2,1fr)}
- .brands{grid-template-columns:repeat(3,1fr)}
- .hd nav a:not(.burger),.hd nav .dd{display:none}.burger{display:inline-flex!important}
- .feat{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}
- .wrap{padding:0 16px}.logo img{height:38px}.right{gap:14px}.hide-m{display:none}
+ .grid{grid-template-columns:repeat(2,1fr);gap:24px 14px}
+ .cat{width:calc((100% - 22px)/2)}
+ .brands a{width:calc((100% - 36px)/3)}
+ .hd{grid-template-columns:auto 1fr auto;gap:8px;height:66px}
+ .hd nav>a:not(.burger),.hd nav .dd{display:none}.burger{display:inline-flex!important}
+ .right .sbar,.right .lg span{display:none}
+ .sgrid{grid-template-columns:1fr}
+ .fg{grid-template-columns:1fr 1fr;gap:26px}
+ .wrap{padding:0 16px}.logo img{height:40px}
  .hero{aspect-ratio:1920/1000}
- .soc{display:none}.top{font-size:11.5px}
+ .soc{right:12px;gap:12px}.soc svg{width:17px;height:17px}.top{font-size:11px}.msgs{max-width:calc(100% - 170px)}.tg span{display:none}
  .arrow{display:none}
+ .tagline h2{font-size:30px}.tagline p{font-size:16px}
+ .sale-band h2{font-size:26px}
 }
 </style>
 </head>
@@ -153,43 +235,50 @@ footer .flogo img{height:64px;margin-bottom:12px}
 <header>
  <div class="wrap hd">
   <nav>
-   <a class="ic burger" href="#shop" aria-label="menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></a>
-   <div class="dd">
-    <a href="#shop">Shop <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></a>
-    <div class="menu" id="shopMenu"></div>
-   </div>
-   <a href="#cats">Categories</a>
-   <a href="#brands">Brands</a>
-   <a href="#contact">Contact</a>
+   <button class="ic burger" id="burger" aria-label="menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+   <div class="dd"><a href="#shop" data-filter="all">Shop <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></a><div class="menu" id="mShop"></div></div>
+   <div class="dd"><a href="#cats">Categories <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></a><div class="menu" id="mCats"></div></div>
+   <div class="dd"><a href="#brands">Brands <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></a><div class="menu" id="mBrands"></div></div>
+   <a href="#shop" data-filter="sale">Sale</a>
+   <div class="dd"><a href="#/contact">Contact <svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></a><div class="menu" id="mContact"></div></div>
   </nav>
-  <a href="#" class="logo"><img src="images/logo.png" alt="Waadi Tech"></a>
+  <a href="#" class="logo" id="logoLink"><img class="ll" src="images/logo.png" alt="Waadi Tech"><img class="ld" src="images/logo-dark.png" alt="Waadi Tech"></a>
   <div class="right">
-   <a class="ic hide-m" href="#shop" aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
-   <a class="ic hide-m" href="#shop" data-filter="__sale">Sale</a>
+   <form class="sbar" data-search><input type="search" placeholder="Find your favorite items..." aria-label="search"><button type="submit" aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+   <a class="lg" id="loginLink" href="#/login-register"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="18" r="7"/><path d="M10 38c2-8 8-11 14-11s12 3 14 11"/></svg><span>Login / Register</span></a>
    <button class="ic" id="cartBtn" aria-label="cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="cnt" id="cnt">0</span></button>
   </div>
  </div>
+ <div class="mob" id="mob"></div>
 </header>
 
+<div id="home">
+
 <div class="hero" id="hero">
- <a class="slide on" href="#shop" data-filter="Smartphones"><img src="images/hero-1.webp" alt="Smartphones"></a>
- <a class="slide" href="#shop" data-filter="Audio"><img src="images/hero-2.webp" alt="Headphones"></a>
- <a class="slide" href="#shop" data-filter="Gaming"><img src="images/hero-3.webp" alt="PlayStation 5"></a>
+ <a class="slide on" href="#shop" data-filter="cat:Smartphones"><img src="images/hero-1.webp" alt="Smartphones"></a>
+ <a class="slide" href="#shop" data-filter="cat:Audio"><img src="images/hero-2.webp" alt="Headphones"></a>
+ <a class="slide" href="#shop" data-filter="cat:Gaming"><img src="images/hero-3.webp" alt="Gaming"></a>
  <button class="arrow l" id="prev" aria-label="previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
  <button class="arrow r" id="next" aria-label="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
  <div class="dots" id="dots"></div>
 </div>
 
+<div class="tagline wrap">
+ <h2>Latest gadgets, one tap away.</h2>
+ <p>Order on WhatsApp, pay on delivery.</p>
+</div>
+
 <section id="cats">
  <div class="wrap">
-  <div class="sh"><h2>Shop by Category</h2></div>
+  <h2 class="st">Shop by Category</h2>
   <div class="cats" id="catGrid"></div>
  </div>
 </section>
 
-<section id="shop" style="padding-top:10px">
+<section id="shop" style="padding-top:20px">
  <div class="wrap">
-  <div class="sh"><h2>Shop</h2><div class="tabs" id="tabs"></div></div>
+  <h2 class="st" id="shopTitle">New Arrivals</h2>
+  <a class="back" id="backAll" href="#shop" data-filter="all" hidden>← View all new arrivals</a>
   <div class="grid" id="grid"></div>
   <div class="count" id="count"></div>
   <button class="more" id="more">Load more</button>
@@ -197,40 +286,58 @@ footer .flogo img{height:64px;margin-bottom:12px}
 </section>
 
 <div class="sale-band" id="sale">
+ <div class="bg" id="saleBg"></div>
  <div class="wrap in">
-  <div><h2>Mega <span>Sale</span> is on</h2><p>Limited stock. Order on WhatsApp before it ends.</p></div>
-  <a class="btn" href="#shop" data-filter="__sale">Shop the Sale</a>
+  <div><h2 id="saleTitle"></h2><p id="saleSub"></p></div>
+  <a class="btn" id="saleBtn" href="#shop" data-filter="sale"></a>
  </div>
 </div>
 
 <section id="brands">
  <div class="wrap">
-  <div class="sh"><h2>Top Brands</h2></div>
+  <h2 class="st">Top Brands</h2>
   <div class="brands" id="brandGrid"></div>
  </div>
 </section>
 
-<section style="padding-top:0">
- <div class="wrap feat">
-  <div><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3.3-7L21 4v5h-5"/><path d="M12 8v4l3 2"/></svg><h3>Order on WhatsApp</h3><p>Pick your gadgets and send the order in one tap.</p></div>
-  <div><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><h3>Cash on Delivery</h3><p>Pay when your order arrives at your door.</p></div>
-  <div><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><h3>Genuine Products</h3><p>Quality gadgets from trusted brands.</p></div>
+<section class="store" style="padding-top:0">
+ <div class="wrap">
+  <img class="photo" src="images/store.webp" alt="Our store">
+  <div class="sgrid">
+   <div>
+    <h3 id="storeTitle"></h3>
+    <div id="storeText"></div>
+    <div class="addr"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg><span id="addrBtn"></span></div>
+   </div>
+   <div class="map"><em>Head Office</em><iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe></div>
+  </div>
  </div>
 </section>
+
+</div>
+
+<main class="wrap pageview" id="page" hidden>
+ <h1 id="pgTitle"></h1>
+ <div id="pgBody"></div>
+</main>
 
 <footer id="contact">
  <div class="wrap">
   <div class="fg">
-   <div><div class="flogo"><img src="images/logo.png" alt="Waadi Tech"></div><p style="color:var(--mut);font-size:14px;max-width:280px">Latest gadgets, one tap away. Order on WhatsApp, pay on delivery.</p></div>
-   <div><h4>Shop</h4><ul><li>New Arrivals</li><li>Sale</li><li>Categories</li><li>Brands</li></ul></div>
-   <div><h4>Help</h4><ul><li>How to order</li><li>Cash on Delivery</li><li>Warranty</li></ul></div>
-   <div><h4>Contact</h4><ul><li>WhatsApp: <span class="wanum"></span></li><li id="mailLi"></li></ul></div>
+   <div>
+    <div class="flogo"><img src="images/logo.png" alt="Waadi Tech"></div>
+    <p class="about" id="aboutTxt"></p>
+   </div>
+   <div><h4>Shop</h4><ul id="fShop"></ul></div>
+   <div><h4>Company</h4><ul id="fCompany"></ul></div>
+   <div><h4>Support</h4><ul id="fSupport"></ul></div>
+   <div class="ct"><h4>Contact</h4><div id="fContact"></div></div>
   </div>
-  <div class="copy">© 2026 Waadi Tech. All rights reserved.</div>
  </div>
+ <div class="bar"><div class="wrap"><span id="copy"></span><span id="powered"></span></div></div>
 </footer>
 
-<a class="wa-float" id="waFloat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>Order on WhatsApp</a>
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
 <aside class="drawer" id="drawer">
  <div class="dh"><span>Your Order</span><button id="closeD">✕</button></div>
@@ -240,20 +347,27 @@ footer .flogo img{height:64px;margin-bottom:12px}
 
 <script>
 /* =====================================================================
-   SETTINGS  -  everything you will ever want to change is in this block
+   SETTINGS  -  everything you will want to change is in this block
    ===================================================================== */
-const WA_NUMBER = "971500000000";   // WhatsApp number: country code first, no + or spaces
-const CUR       = "AED";            // currency label shown with prices
+const WA_NUMBER = "971500000000";      // WhatsApp number: country code first, no + or spaces
+const PHONE     = "+971500000000";     // shown in footer (Sms/Whatsapp)
+const LANDLINE  = "+971500000000";
 const EMAIL     = "info@waaditech.com";
+const ADDRESS   = ["Shop No. LG 40","Al Hafeez Center","Block D1, Gulberg 3","Lahore 54000, Pakistan"];
+const HOURS     = "MON-SAT 12:30PM - 09:30PM";
+const CUR       = "AED";               // currency label shown with prices (e.g. "Rs." or "AED")
+const COPYRIGHT_YEAR = "2027";
+const POWERED_BY = "SKARJF";
 
 // Social links (leave "" to hide an icon)
 const SOCIAL = {
   facebook : "https://facebook.com/",
   instagram: "https://instagram.com/",
-  tiktok   : "https://tiktok.com/"
+  tiktok   : "https://tiktok.com/",
+  youtube  : "https://youtube.com/"
 };
 
-// Top bar messages. They change every 3 seconds.
+// Top bar messages, change every few seconds
 const TOP_MESSAGES = [
   "Cash on Delivery available · Order directly on WhatsApp",
   "Free Shipping & Returns for all orders above $150",
@@ -263,20 +377,68 @@ const TOP_MESSAGES = [
 const TOP_SECONDS = 3;
 const HERO_SECONDS = 5;
 
-// Products come from your published Google Sheet (CSV link).
-// Leave "" to show the sample products below until your sheet is ready.
+// Your Google Sheet (Publish to web -> CSV link). Leave "" to show sample products.
 const SHEET_CSV_URL = "";
 
-// Optional pictures for the category tiles (category name -> image link).
-// Leave a category out to show its icon instead.
-const CATEGORY_IMAGES = {
-  // "Smartphones": "https://res.cloudinary.com/YOURNAME/image/upload/v1/smartphones.jpg",
+// Fixed category tiles. image = normal picture, hover = picture shown when mouse is over it.
+// Leave image "" to show an icon instead.
+const CATEGORIES = [
+  {name:"Smartphones",   image:"", hover:""},
+  {name:"Audio",         image:"", hover:""},
+  {name:"Smart Watches", image:"", hover:""},
+  {name:"Gaming",        image:"", hover:""},
+  {name:"Accessories",   image:"", hover:""}
+];
+
+// Brands. [name, logo image link or ""]. Clicking a brand shows its products.
+const BRANDS = [
+  ["Apple",""],["Samsung",""],["Xiaomi",""],["Huawei",""],["Oppo",""],["Vivo",""],["OnePlus",""],
+  ["Realme",""],["Sony",""],["JBL",""],["Anker",""],["Baseus",""],["Logitech",""],["HP",""]
+];
+
+// Sale banner. Put *word* in stars to colour it. Change these for Eid, Diwali, Independence Day etc.
+const SALE = {
+  title : "Mega *Sale* is on",
+  sub   : "Limited stock. Order on WhatsApp before it ends.",
+  button: "Shop the Sale",
+  image : "images/sale-bg.webp"      // background picture, 1920 x 200 (optional)
 };
 
-// Brand strip. Text only, or give a logo image link as the second item.
-const BRANDS = [["APPLE",""],["SAMSUNG",""],["XIAOMI",""],["SONY",""],["JBL",""],["ANKER",""]];
+// Store section (photo is images/store.webp)
+const STORE = {
+  title: "Visit Waadi Tech",
+  text : ["Waadi Tech offers a diverse selection of premium technology brands from around the globe, bringing you innovative accessories designed to complement your everyday lifestyle.",
+          "Enjoy convenient Cash on Delivery across Pakistan, with delivery typically within 72 hours where available."],
+  address: "Shop No. LG 40, Al Hafeez Center, Block D1, Gulberg 3, Lahore",
+  mapQuery: "Dubai, United Arab Emirates"    // type your Head Office address here to move the map
+};
 
-const PAGE_SIZE = 8;
+// Footer paragraph (left column)
+const ABOUT = "Waadi Tech offers a diverse selection of premium technology brands from around the globe, bringing you innovative accessories designed to complement your everyday lifestyle. Our product range includes True Wireless Earbuds, Mobile Phone Cases, Bluetooth Headphones, Wireless Speakers, Power Banks, Gaming Headsets, and many other tech essentials. We are authorized distributors of several leading brands, ensuring access to authentic products. Enjoy convenient Cash on Delivery across Pakistan, with delivery typically within 72 hours where available. Every product is guaranteed to be genuine and comes with an official manufacturer\u2019s warranty, where applicable.";
+
+// Footer + menu links. "#/slug" opens a page below in PAGES. Replace with a full web address when ready.
+const LINKS = {
+  shop:[["Gaming Consoles & Accessories","filter:cat:Gaming"],["Latest Smartphones & Accessories","filter:cat:Smartphones"],["Smart Watches & Wearables","filter:cat:Smart Watches"]],
+  company:[["Home","#"],["About Us","#/about"],["Reviews","#/reviews"],["Login & Register","#/login-register"],["Blogs","#/blogs"]],
+  support:[["Track Your Order","#/track-your-order"],["Claim Form","#/claim-form"],["Refund & Return Policy","#/refund-return-policy"],["Terms and Conditions","#/terms-and-conditions"],["Warranty Policy","#/warranty-policy"],["Privacy Policy","#/privacy-policy"],["Delivery Information","#/delivery-information"],["How To Reach","#/how-to-reach"],["How To Pay","#/how-to-pay"],["Express Delivery","#/express-delivery"],["WholeSale","#/wholesale"]],
+  contactMenu:[["About Us","#/about"],["Contact Us","#/contact"],["Delivery Information","#/delivery-information"],["How To Reach","#/how-to-reach"],["WholeSale","#/wholesale"]]
+};
+const LOGIN_URL = "#/login-register";
+
+// Text of the extra pages. Edit freely (simple HTML allowed).
+const PAGES = {
+ "about":{t:"About Us",h:"<p>"+ABOUT+"</p>"},
+ "contact":{t:"Contact Us",h:"<p>We are happy to help. Message us on WhatsApp or visit us at the address below.</p><ul><li>SMS / WhatsApp: "+PHONE+"</li><li>Landline: "+LANDLINE+"</li><li>Email: "+EMAIL+"</li><li>Address: "+ADDRESS.join(", ")+"</li><li>Working days/hours: "+HOURS+"</li></ul><p><a class='btn' target='_blank' rel='noopener' href='https://wa.me/"+WA_NUMBER+"'>Chat on WhatsApp</a></p>"},
+ "delivery-information":{t:"Delivery Information",h:"<p>Cash on Delivery is available across Pakistan, with delivery typically within 72 hours where available.</p><p>Every product is guaranteed to be genuine and comes with an official manufacturer\u2019s warranty, where applicable.</p>"},
+ "login-register":{t:"Login / Register",h:"<p>Customer accounts are coming soon. For now, add items to your order and send it on WhatsApp.</p>"},
+ "reviews":{t:"Reviews"},"blogs":{t:"Blogs"},"track-your-order":{t:"Track Your Order"},"claim-form":{t:"Claim Form"},
+ "refund-return-policy":{t:"Refund & Return Policy"},"terms-and-conditions":{t:"Terms and Conditions"},
+ "warranty-policy":{t:"Warranty Policy"},"privacy-policy":{t:"Privacy Policy"},"how-to-reach":{t:"How To Reach"},
+ "how-to-pay":{t:"How To Pay"},"express-delivery":{t:"Express Delivery"},"wholesale":{t:"WholeSale"}
+};
+
+const FIRST_PAGE = 12;   // 3 rows of 4
+const LOAD_STEP  = 8;    // each "Load more" adds 2 rows
 /* ===================================================================== */
 
 const ICONS={
@@ -286,26 +448,30 @@ const ICONS={
  Gaming:'<svg class="p" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="3"><path d="M22 36h56c8 0 13 8 14 20l2 14c1 8-9 11-14 4l-8-10H28l-8 10c-5 7-15 4-14-4l2-14c1-12 6-20 14-20z" fill="#fff"/><path d="M34 46v12M28 52h12" stroke-linecap="round"/><circle cx="66" cy="49" r="3" fill="#0b57c9" stroke="none"/><circle cx="73" cy="56" r="3" fill="#07b8c0" stroke="none"/></svg>',
  Accessories:'<svg class="p" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="3"><rect x="28" y="30" width="44" height="52" rx="8" fill="#fff"/><path d="M40 30V14M60 30V14" stroke-width="5" stroke-linecap="round"/><path d="M54 42l-10 16h10l-4 14 12-18H52z" fill="#07b8c0" stroke="none"/></svg>'
 };
-ICONS.default=ICONS.Accessories;
-const icon=c=>ICONS[c]||ICONS.default;
+const icon=c=>ICONS[c]||ICONS.Accessories;
 
-/* sample products (used only when SHEET_CSV_URL is empty) */
+/* sample products, used only until SHEET_CSV_URL is filled */
 let PRODUCTS=[
- {name:"Foldable Phone Duo",price:3999,old:0,category:"Smartphones",brand:"Apple",image:"",tag:"NEW"},
- {name:"Smartphone Pro 5G",price:1499,old:1799,category:"Smartphones",brand:"Samsung",image:"",tag:""},
- {name:"Wireless Headphones",price:349,old:0,category:"Audio",brand:"Sony",image:"",tag:"NEW"},
- {name:"Wireless Earbuds",price:149,old:199,category:"Audio",brand:"JBL",image:"",tag:""},
- {name:"Smart Watch Series",price:299,old:0,category:"Smart Watches",brand:"Xiaomi",image:"",tag:"NEW"},
- {name:"Smart Band",price:129,old:179,category:"Smart Watches",brand:"Xiaomi",image:"",tag:""},
- {name:"PlayStation 5 Console",price:1899,old:0,category:"Gaming",brand:"Sony",image:"",tag:"NEW"},
- {name:"Game Controller",price:249,old:0,category:"Gaming",brand:"Sony",image:"",tag:""},
- {name:"Fast Charger 65W",price:79,old:99,category:"Accessories",brand:"Anker",image:"",tag:""},
- {name:"Power Bank 20000mAh",price:119,old:0,category:"Accessories",brand:"Anker",image:"",tag:""}
-];
+ ["Foldable Phone Duo",3999,0,"Smartphones","Apple","NEW","#222222|#c9c9c9"],
+ ["Smartphone Pro 5G",1499,1799,"Smartphones","Samsung","","#222222|#0b57c9|#ffffff"],
+ ["Wireless Headphones",349,0,"Audio","Sony","NEW","#222222|#7c5cff"],
+ ["Wireless Earbuds",149,199,"Audio","JBL","","#ffffff|#222222"],
+ ["Smart Watch Series",299,0,"Smart Watches","Xiaomi","NEW","#222222|#07b8c0"],
+ ["Smart Band",129,179,"Smart Watches","Xiaomi","",""],
+ ["Game Console",1899,0,"Gaming","Sony","NEW","#ffffff"],
+ ["Game Controller",249,0,"Gaming","Sony","","#ffffff|#222222|#0b57c9"],
+ ["Fast Charger 65W",79,99,"Accessories","Anker","","#ffffff"],
+ ["Power Bank 20000mAh",119,0,"Accessories","Anker","","#222222"],
+ ["Bluetooth Speaker",199,0,"Audio","JBL","NEW","#222222|#d93636"],
+ ["Phone Case",39,0,"Accessories","Baseus","","#222222|#0b57c9|#ffffff"],
+ ["Gaming Headset",229,299,"Gaming","Logitech","","#222222"],
+ ["USB-C Cable 2m",29,0,"Accessories","Baseus","","#222222|#ffffff"]
+].map(a=>({name:a[0],price:a[1],old:a[2],category:a[3],brand:a[4],image:"",image2:"",tag:a[5],colors:a[6]?a[6].split("|"):[]}));
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safeUrl=u=>/^https?:\/\//i.test(u)?u:(/^images\//.test(u)?u:"");
+const safeUrl=u=>/^https?:\/\//i.test(u)||/^images\//i.test(u)?u:"";
+const safeColor=c=>/^#?[0-9a-f]{3,8}$/i.test(c)?(c[0]=="#"?c:"#"+c):(/^[a-z]{3,20}$/i.test(c)?c:"#ccc");
 
 /* ---------- Google Sheet CSV ---------- */
 function parseCSV(t){
@@ -319,65 +485,129 @@ function parseCSV(t){
  return rows}
 function fromSheet(rows){
  const h=rows[0].map(x=>x.trim().toLowerCase());
- const ix=n=>h.indexOf(n);
+ const g=(r,n)=>((r[h.indexOf(n)]||"")+"").trim();
+ const num=s=>parseFloat(s.replace(/[^\d.]/g,""))||0;
  return rows.slice(1).map(r=>({
-  name:(r[ix("name")]||"").trim(),
-  price:parseFloat((r[ix("price")]||"").replace(/[^\d.]/g,""))||0,
-  old:parseFloat((r[ix("old_price")]||"").replace(/[^\d.]/g,""))||0,
-  category:(r[ix("category")]||"").trim(),
-  brand:(r[ix("brand")]||"").trim(),
-  image:(r[ix("image")]||"").trim(),
-  tag:(r[ix("tag")]||"").trim().toUpperCase(),
-  hide:/^(no|hide|0|false|sold)/i.test((r[ix("show")]||"").trim())
+  name:g(r,"name"),price:num(g(r,"price")),old:num(g(r,"old_price")),
+  category:g(r,"category"),brand:g(r,"brand"),image:g(r,"image"),image2:g(r,"image2"),
+  colors:g(r,"colors").split(/[|\s]+/).filter(Boolean),
+  tag:g(r,"tag").toUpperCase(),
+  hide:/^(no|hide|0|false|sold)/i.test(g(r,"show"))
  })).filter(p=>p.name&&!p.hide)}
 
-/* ---------- state ---------- */
-let filter="__all",shown=PAGE_SIZE,cart=[];
-const cats=()=>[...new Set(PRODUCTS.map(p=>p.category).filter(Boolean))];
-const list=()=>PRODUCTS.filter(p=>filter=="__all"?true:filter=="__sale"?p.old>p.price:filter=="__new"?p.tag=="NEW":p.category==filter);
+/* ---------- favourites ---------- */
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem("wt_favs")||"[]"))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem("wt_favs",JSON.stringify([...favs]))}catch(e){}};
+
+/* ---------- products ---------- */
+let F={t:"all"},shown=FIRST_PAGE,cart=[];
+const isSale=p=>p.old>p.price||/SALE/.test(p.tag);
+const list=()=>PRODUCTS.filter(p=>{
+ switch(F.t){
+  case"sale":return isSale(p);
+  case"cat":return p.category.toLowerCase()==F.v.toLowerCase();
+  case"brand":return p.brand.toLowerCase()==F.v.toLowerCase();
+  case"fav":return favs.has(p.name);
+  case"search":{const q=F.v.toLowerCase();return (p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q)}
+  default:return true}});
+const heading=()=>({all:"New Arrivals",sale:"Sale",fav:"Favorites"}[F.t]||(F.t=="search"?"Results for \u201c"+F.v+"\u201d":F.v));
+const heart='<svg viewBox="0 0 24 24"><path d="M12 20.500s-8-5-9.500-10A5 5 0 0 1 12 6.500 5 5 0 0 1 21.500 10.500C20 15.500 12 20.500 12 20.500z"/></svg>';
+function imgTag(u,cls){const s=safeUrl(u);return s?`<img class="${cls}" loading="lazy" src="${esc(s)}" alt="" onerror="this.remove()">`:""}
 function card(p,k){
- const img=safeUrl(p.image);
- const sale=p.old>p.price;
- return `<div class="card"><div class="im">${p.tag=="NEW"?'<span class="tag">NEW</span>':''}${sale?'<span class="tag sale" style="'+(p.tag=="NEW"?'left:auto;right:12px':'')+'">SALE</span>':''}${img?`<img loading="lazy" src="${esc(img)}" alt="${esc(p.name)}">`:icon(p.category)}<button class="add" data-k="${k}">+ Add to order</button></div><div class="meta">${p.brand?`<div class="b">${esc(p.brand)}</div>`:''}<div class="n">${esc(p.name)}</div><div class="price">${sale?`<s>${CUR} ${p.old}</s>`:''}${CUR} ${p.price}</div></div></div>`}
+ const sale=isSale(p),isNew=/NEW/.test(p.tag),two=safeUrl(p.image)&&safeUrl(p.image2);
+ return `<div class="card"><div class="im ${two?'two':''}"><div class="pills">${isNew?'<span class="pill">New</span>':''}${sale?'<span class="pill sale">Sale</span>':''}</div>${safeUrl(p.image)?imgTag(p.image,'i1')+imgTag(p.image2,'i2'):icon(p.category)}<button class="add" data-k="${k}">+ Add to order</button></div>${p.brand?`<div class="brand">${esc(p.brand)}</div>`:''}<div class="row"><div class="n">${esc(p.name)}</div><button class="fav ${favs.has(p.name)?'on':''}" data-fav="${k}" aria-label="favorite">${heart}</button></div><div class="price">${sale&&p.old>p.price?`<s>${CUR} ${p.old}</s>`:''}${CUR} ${p.price}</div>${p.colors.length?`<div class="cols">${p.colors.map(c=>`<i style="background:${safeColor(c)}"></i>`).join('')}</div>`:''}</div>`}
 function draw(){
  const L=list();
+ $("#shopTitle").textContent=heading();
+ $("#backAll").hidden=F.t=="all";
  $("#grid").innerHTML=L.length?L.slice(0,shown).map(p=>card(p,PRODUCTS.indexOf(p))).join(''):'<div class="note">No products here yet.</div>';
- $("#count").textContent=L.length?`Showing 1–${Math.min(shown,L.length)} of ${L.length} results`:'';
- $("#more").style.display=L.length>shown?'block':'none';
- const t=[["__all","All"],["__new","New"],["__sale","Sale"],...cats().map(c=>[c,c])];
- $("#tabs").innerHTML=t.map(([k,l])=>`<button data-tab="${esc(k)}" class="${k==filter?'on':''}">${esc(l)}</button>`).join('');
+ $("#count").textContent=L.length?`Showing 1\u2013${Math.min(shown,L.length)} of ${L.length} results`:'';
+ $("#more").hidden=!(L.length>shown);
 }
+function setFilter(spec){
+ const i=spec.indexOf(":");const t=i<0?spec:spec.slice(0,i),v=i<0?"":spec.slice(i+1);
+ F=(t=="cat"||t=="brand"||t=="search")?{t,v}:{t};shown=FIRST_PAGE;draw()}
+
+/* ---------- menus ---------- */
+const lnk=(l,h)=>h.startsWith("filter:")?`<a href="#shop" data-filter="${esc(h.slice(7))}">${esc(l)}</a>`:`<a href="${esc(h)}">${esc(l)}</a>`;
 function buildMenus(){
- $("#shopMenu").innerHTML='<a href="#shop" data-filter="__all">All Products</a><a href="#shop" data-filter="__new">New Arrivals</a><a href="#shop" data-filter="__sale">Sale</a><hr>'+cats().map(c=>`<a href="#shop" data-filter="${esc(c)}">${esc(c)}</a>`).join('');
- $("#catGrid").innerHTML=cats().map(c=>{const im=safeUrl(CATEGORY_IMAGES[c]||"");return `<a class="cat ${im?'has-img':''}" href="#shop" data-filter="${esc(c)}">${im?`<img loading="lazy" src="${esc(im)}" alt="">`:icon(c).replace('class="p"','')}<span>${esc(c)}</span></a>`}).join('');
+ $("#mShop").innerHTML=lnk("New Arrivals","filter:all")+lnk("Sale","filter:sale")+lnk("Favorites","filter:fav");
+ $("#mCats").innerHTML=CATEGORIES.map(c=>lnk(c.name,"filter:cat:"+c.name)).join('');
+ $("#mBrands").innerHTML=BRANDS.map(b=>lnk(b[0],"filter:brand:"+b[0])).join('');
+ $("#mContact").innerHTML=LINKS.contactMenu.map(x=>lnk(x[0],x[1])).join('');
+ $("#mob").innerHTML=`<form class="sbar" data-search><input type="search" placeholder="Find your favorite items..."><button type="submit" aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form><h5>Shop</h5>${lnk("New Arrivals","filter:all")}${lnk("Sale","filter:sale")}<h5>Categories</h5>${CATEGORIES.map(c=>lnk(c.name,"filter:cat:"+c.name)).join('')}<h5>Brands</h5>${BRANDS.map(b=>lnk(b[0],"filter:brand:"+b[0])).join('')}<h5>Contact</h5>${LINKS.contactMenu.map(x=>lnk(x[0],x[1])).join('')}<h5>Account</h5><a href="${esc(LOGIN_URL)}">Login / Register</a>`;
+ $("#catGrid").innerHTML=CATEGORIES.map(c=>`<a class="cat" href="#shop" data-filter="cat:${esc(c.name)}"><div class="tile">${safeUrl(c.image)?imgTag(c.image,'')+imgTag(c.hover,'h'):icon(c.name)}</div><span>${esc(c.name)}</span></a>`).join('');
+ $("#loginLink").href=LOGIN_URL;
 }
-function setFilter(f){filter=f;shown=PAGE_SIZE;draw()}
-document.addEventListener("click",e=>{
- const f=e.target.closest("[data-filter]");if(f){setFilter(f.dataset.filter)}
- const t=e.target.closest("[data-tab]");if(t)setFilter(t.dataset.tab);
- const a=e.target.closest(".add");if(a){cart.push(PRODUCTS[+a.dataset.k]);renderCart();$("#drawer").classList.add("open")}
- const r=e.target.closest("[data-r]");if(r){cart.splice(+r.dataset.r,1);renderCart()}
-});
-$("#more").onclick=()=>{shown+=PAGE_SIZE;draw()};
+function buildFooter(){
+ const ul=a=>a.map(x=>`<li>${lnk(x[0],x[1])}</li>`).join('');
+ $("#fShop").innerHTML=ul(LINKS.shop);$("#fCompany").innerHTML=ul(LINKS.company);$("#fSupport").innerHTML=ul(LINKS.support);
+ $("#fContact").innerHTML=`<b>Sms/Whatsapp:</b><span>${esc(PHONE)}</span><b>Landline:</b><span>${esc(LANDLINE)}</span><b>Email:</b><span>${esc(EMAIL)}</span><b>Address:</b><span>${ADDRESS.map(esc).join("<br>")}</span><b>Working Days/Hours:</b><span>${esc(HOURS)}</span>`;
+ $("#aboutTxt").textContent=ABOUT;
+ $("#copy").textContent=COPYRIGHT_YEAR+" \u00a9 Waadi Tech All Rights Reserved.";
+ $("#powered").textContent="Powered By: "+POWERED_BY;
+}
+
+/* ---------- sale band + store + brands ---------- */
+function buildBlocks(){
+ $("#saleTitle").innerHTML=esc(SALE.title).replace(/\*(.+?)\*/g,"<b>$1</b>");
+ $("#saleSub").textContent=SALE.sub;$("#saleBtn").textContent=SALE.button;
+ if(SALE.image)$("#saleBg").style.backgroundImage=`url("${SALE.image}")`;
+ $("#brandGrid").innerHTML=BRANDS.map(b=>`<a href="#shop" data-filter="brand:${esc(b[0])}">${safeUrl(b[1])?`<img loading="lazy" src="${esc(b[1])}" alt="${esc(b[0])}">`:esc(b[0])}</a>`).join('');
+ $("#storeTitle").textContent=STORE.title;
+ $("#storeText").innerHTML=STORE.text.map(t=>`<p>${esc(t)}</p>`).join('');
+ $("#addrBtn").textContent=STORE.address;
+ $("#mapFrame").src="https://maps.google.com/maps?q="+encodeURIComponent(STORE.mapQuery)+"&output=embed";
+}
 
 /* ---------- cart -> WhatsApp ---------- */
 function renderCart(){
  $("#cnt").textContent=cart.length;
- $("#items").innerHTML=cart.length?cart.map((x,i)=>`<div class="li"><span>${esc(x.name)}<br><small style="color:#777">${CUR} ${x.price}</small></span><button data-r="${i}">Remove</button></div>`).join(''):'<div class="empty">Your order is empty.</div>';
+ $("#items").innerHTML=cart.length?cart.map((x,i)=>`<div class="li"><span>${esc(x.name)}<br><small style="color:var(--mut)">${CUR} ${x.price}</small></span><button data-r="${i}">Remove</button></div>`).join(''):'<div class="empty">Your order is empty.</div>';
  const t=cart.reduce((a,b)=>a+b.price,0);$("#total").textContent=CUR+" "+t;
  const msg="Hello Waadi Tech, I would like to order:\n"+cart.map(x=>"- "+x.name+" ("+CUR+" "+x.price+")").join("\n")+"\nTotal: "+CUR+" "+t+"\nPayment: Cash on Delivery";
  $("#sendWA").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(cart.length?msg:"Hello Waadi Tech");
 }
+
+/* ---------- page router ---------- */
+function showHome(){$("#home").hidden=false;$("#page").hidden=true}
+function route(){
+ const h=location.hash;
+ if(h.startsWith("#/")){
+  const slug=h.slice(2),p=PAGES[slug];
+  if(p){$("#home").hidden=true;$("#page").hidden=false;$("#pgTitle").textContent=p.t;
+   $("#pgBody").innerHTML=p.h||"<p>This page is coming soon.</p>";document.title=p.t+" | Waadi Tech";window.scrollTo(0,0);return}
+ }
+ showHome();document.title="Waadi Tech | Latest gadgets, one tap away";
+ if(h&&h.length>1&&!h.startsWith("#/")){const el=document.getElementById(h.slice(1));if(el)setTimeout(()=>el.scrollIntoView(),0)}
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- clicks ---------- */
+document.addEventListener("click",e=>{
+ const f=e.target.closest("[data-filter]");
+ if(f){e.preventDefault();showHome();setFilter(f.dataset.filter);$("#mob").classList.remove("open");history.replaceState(null,"","#shop");setTimeout(()=>$("#shop").scrollIntoView({behavior:"smooth"}),0);return}
+ const a=e.target.closest(".add");if(a){cart.push(PRODUCTS[+a.dataset.k]);renderCart();$("#drawer").classList.add("open");return}
+ const r=e.target.closest("[data-r]");if(r){cart.splice(+r.dataset.r,1);renderCart();return}
+ const fv=e.target.closest("[data-fav]");if(fv){const p=PRODUCTS[+fv.dataset.fav];favs.has(p.name)?favs.delete(p.name):favs.add(p.name);saveFavs();fv.classList.toggle("on");if(F.t=="fav")draw();return}
+ const m=e.target.closest("#mob a");if(m)$("#mob").classList.remove("open");
+ const lg=e.target.closest("#logoLink");if(lg){e.preventDefault();showHome();history.replaceState(null,"","#");setFilter("all");window.scrollTo({top:0,behavior:"smooth"})}
+});
+document.addEventListener("submit",e=>{
+ const s=e.target.closest("[data-search]");if(!s)return;e.preventDefault();
+ const q=s.querySelector("input").value.trim();if(!q)return;
+ showHome();setFilter("search:"+q);$("#mob").classList.remove("open");history.replaceState(null,"","#shop");$("#shop").scrollIntoView({behavior:"smooth"})});
+$("#more").onclick=()=>{shown+=LOAD_STEP;draw()};
 $("#cartBtn").onclick=()=>$("#drawer").classList.add("open");
 $("#closeD").onclick=()=>$("#drawer").classList.remove("open");
+$("#burger").onclick=()=>$("#mob").classList.toggle("open");
 
-/* ---------- top bar + social ---------- */
-const SVG={
- facebook:'<svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.600-1.600h1.700V3.900c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.500-4 4.100v2.600H7.600v3.300h2.800V22z"/></svg>',
- instagram:'<svg viewBox="0 0 24 24"><path d="M12 7.300A4.700 4.700 0 1 0 12 16.700 4.700 4.700 0 0 0 12 7.300zm0 7.700a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17.200 5.800a1.100 1.100 0 1 0 0 2.200 1.100 1.100 0 0 0 0-2.200zM12 2.500c-2.600 0-2.900 0-3.900.1-2.700.1-4.300 1.700-4.400 4.400C3.600 8 3.600 8.300 3.600 12s0 4 .1 5c.1 2.700 1.700 4.300 4.400 4.400 1 .1 1.300.1 3.900.1s2.900 0 3.900-.1c2.700-.1 4.300-1.700 4.400-4.400.1-1 .1-1.300.1-5s0-4-.1-5c-.1-2.700-1.700-4.300-4.400-4.400-1-.1-1.300-.1-3.900-.1zm0 1.700c2.500 0 2.800 0 3.800.1 1.800.1 2.700 1 2.800 2.800.1 1 .1 1.300.1 3.800s0 2.800-.1 3.800c-.1 1.800-1 2.700-2.800 2.800-1 .1-1.300.1-3.800.1s-2.800 0-3.800-.1c-1.800-.1-2.700-1-2.800-2.800-.1-1-.1-1.300-.1-3.800s0-2.800.1-3.800c.1-1.800 1-2.700 2.800-2.800 1-.1 1.300-.1 3.800-.1z"/></svg>',
- tiktok:'<svg viewBox="0 0 24 24"><path d="M16.600 2h-3.100v13.400a2.800 2.800 0 1 1-2.800-2.800c.3 0 .5 0 .8.100V9.500a6 6 0 1 0 5.100 5.900V8.800a7.300 7.300 0 0 0 4.200 1.300V7a4.300 4.300 0 0 1-4.200-5z"/></svg>'
-};
-$("#soc").innerHTML=Object.keys(SOCIAL).filter(k=>SOCIAL[k]).map(k=>`<a href="${esc(SOCIAL[k])}" target="_blank" rel="noopener" aria-label="${k}">${SVG[k]}</a>`).join('');
+/* ---------- top bar, social, theme ---------- */
+const SVG={facebook:"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z",instagram:"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077",tiktok:"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",youtube:"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"};
+$("#soc").innerHTML=Object.keys(SOCIAL).filter(k=>SOCIAL[k]&&SVG[k]).map(k=>`<a href="${esc(SOCIAL[k])}" target="_blank" rel="noopener" aria-label="${k}"><svg viewBox="0 0 24 24"><path d="${SVG[k]}"/></svg></a>`).join('')+
+ '<button class="tg" id="themeBtn" aria-label="Dark / light mode"><svg viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg><span class="sw"></span></button>';
+$("#themeBtn").onclick=()=>{const d=document.documentElement,n=d.getAttribute("data-theme")=="dark"?"light":"dark";d.setAttribute("data-theme",n);try{localStorage.setItem("wt_theme",n)}catch(e){}};
 $("#msgs").innerHTML=TOP_MESSAGES.map((m,i)=>`<span class="${i?'':'on'}">${esc(m)}</span>`).join('');
 {const s=[...document.querySelectorAll("#msgs span")];let i=0;if(s.length>1)setInterval(()=>{s[i].classList.remove("on");i=(i+1)%s.length;s[i].classList.add("on")},TOP_SECONDS*1000)}
 
@@ -390,17 +620,13 @@ $("#msgs").innerHTML=TOP_MESSAGES.map((m,i)=>`<span class="${i?'':'on'}">${esc(m
  dt.forEach((d,i)=>d.onclick=()=>{go(i);auto()});
  $("#prev").onclick=()=>{go(cur-1);auto()};$("#next").onclick=()=>{go(cur+1);auto()};auto()}
 
-/* ---------- brands, footer, contact ---------- */
-$("#brandGrid").innerHTML=BRANDS.map(b=>`<div>${safeUrl(b[1])?`<img loading="lazy" src="${esc(b[1])}" alt="${esc(b[0])}">`:esc(b[0])}</div>`).join('');
 $("#waFloat").href="https://wa.me/"+WA_NUMBER;
-document.querySelectorAll(".wanum").forEach(e=>e.textContent="+"+WA_NUMBER);
-$("#mailLi").textContent="Email: "+EMAIL;
 
 /* ---------- start ---------- */
 function start(){buildMenus();draw();renderCart()}
-start();
+buildFooter();buildBlocks();start();route();
 if(SHEET_CSV_URL){
- fetch(SHEET_CSV_URL).then(r=>r.text()).then(t=>{const p=fromSheet(parseCSV(t));if(p.length){PRODUCTS=p;start()}}).catch(()=>{})
+ fetch(SHEET_CSV_URL).then(r=>r.text()).then(t=>{const p=fromSheet(parseCSV(t));if(p.length){PRODUCTS=p;draw()}}).catch(()=>{})
 }
 </script>
 </body>
