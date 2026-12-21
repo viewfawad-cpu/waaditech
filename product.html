@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+  <div class="crumbs" id="crumbs"></div>
+  <div id="product"></div>
+
+  <div id="relatedBox" style="display:none">
+    <div class="sec-title"><h2>You may also like</h2></div>
+    <div class="grid" id="related"></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+  var id = parseInt(getParam("id"), 10);
+  var p = null;
+  PRODUCTS.forEach(function (x) { if (x.id === id) p = x; });
+
+  var box = document.getElementById("product");
+
+  if (!p) {
+    box.innerHTML = '<div class="empty">Product not found. <a href="shop.html" style="color:#0b4aa8">Back to shop</a></div>';
+  } else {
+    document.title = p.name + " | " + SITE.name;
+    document.getElementById("crumbs").innerHTML =
+      '<a href="index.html">Home</a> / <a href="shop.html?cat=' + p.cat + '">' + esc(catName(p.cat)) + '</a> / ' + esc(p.name);
+
+    var qty = 1;
+    var old = p.old ? '<span class="old">' + money(p.old) + '</span>' : "";
+
+    box.innerHTML =
+      '<div class="pdp">' +
+        '<div><img class="pdp-img" src="' + imgOf(p) + '" alt="' + esc(p.name) + '"></div>' +
+        '<div>' +
+          '<div class="meta">' + esc(p.brand || "") + ' &middot; ' + esc(catName(p.cat)) + '</div>' +
+          '<h1>' + esc(p.name) + '</h1>' +
+          '<div class="price">' + money(p.price) + old + '</div>' +
+          '<p>' + esc(p.desc || "") + '</p>' +
+          '<div style="margin-top:18px">' +
+            '<div class="qty"><button id="minus">-</button><span id="qtyNum">1</span><button id="plus">+</button></div>' +
+            '<a class="btn btn-wa" id="buyBtn" href="#" target="_blank" rel="noopener">Buy on WhatsApp</a>' +
+          '</div>' +
+          '<div class="total">Total: <b id="totalNum"></b></div>' +
+        '</div>' +
+      '</div>';
+
+    function update() {
+      document.getElementById("qtyNum").textContent = qty;
+      document.getElementById("totalNum").textContent = money(p.price * qty);
+      var msg = "Hello, I want to order:" + NL +
+        "- " + p.name + " x " + qty + NL +
+        "Total: " + money(p.price * qty) + NL +
+        "Please confirm availability.";
+      document.getElementById("buyBtn").href = waLink(msg);
+    }
+    document.getElementById("minus").onclick = function () { if (qty > 1) { qty--; update(); } };
+    document.getElementById("plus").onclick = function () { qty++; update(); };
+    update();
+
+    var rel = PRODUCTS.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).slice(0, 4);
+    if (rel.length) {
+      document.getElementById("related").innerHTML = rel.map(cardHtml).join("");
+      document.getElementById("relatedBox").style.display = "block";
+    }
+  }
+</script>
+</body>
+</html>

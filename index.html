@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waadi Tech</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+
+  <section class="hero" id="hero">
+    <div class="slide s1 active">
+      <h2>Latest gadgets, one tap away</h2>
+      <p>Browse the collection and order straight on WhatsApp.</p>
+      <a class="btn" href="shop.html">Shop Now</a>
+    </div>
+    <div class="slide s2">
+      <h2>New arrivals every week</h2>
+      <p>Fresh tech and accessories added regularly.</p>
+      <a class="btn" href="shop.html?tag=new">See New Arrivals</a>
+    </div>
+    <div class="slide s3">
+      <h2>Great deals on selected items</h2>
+      <p>Limited-time prices on popular products.</p>
+      <a class="btn" href="shop.html?tag=sale">View Sale</a>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <div class="sec-title"><h2>Shop by Category</h2></div>
+  <div class="cats" id="cats"></div>
+
+  <div class="sec-title"><h2>New Arrivals</h2><a href="shop.html?tag=new">View all</a></div>
+  <div class="grid" id="newGrid"></div>
+
+  <div class="features">
+    <div class="feat"><div class="ic">&#9989;</div><b>Quality Products</b><span>Carefully selected items</span></div>
+    <div class="feat"><div class="ic">&#128172;</div><b>Order on WhatsApp</b><span>Quick and personal</span></div>
+    <div class="feat"><div class="ic">&#128666;</div><b>Fast Delivery</b><span>Sent to your door</span></div>
+    <div class="feat"><div class="ic">&#128176;</div><b>Easy Payment</b><span>Cash on delivery and more</span></div>
+  </div>
+
+  <div class="sec-title"><h2>On Sale</h2><a href="shop.html?tag=sale">View all</a></div>
+  <div class="grid" id="saleGrid"></div>
+
+  <div class="sec-title"><h2>Our Brands</h2></div>
+  <div class="brands" id="brands"></div>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+  // categories
+  document.getElementById("cats").innerHTML = CATEGORIES.map(function (c) {
+    return '<a class="cat" href="shop.html?cat=' + c.id + '"><div class="ic">' + c.icon + '</div>' + esc(c.name) + '</a>';
+  }).join("");
+
+  // product rows
+  function fill(id, tag, max) {
+    var list = PRODUCTS.filter(function (p) { return p.tag === tag; }).slice(0, max);
+    document.getElementById(id).innerHTML = list.map(cardHtml).join("");
+  }
+  fill("newGrid", "new", 4);
+  fill("saleGrid", "sale", 4);
+
+  // brands
+  document.getElementById("brands").innerHTML = SITE.brands.map(function (b) {
+    return '<div class="brand-chip">' + esc(b) + '</div>';
+  }).join("");
+
+  // slider
+  var slides = document.querySelectorAll(".slide");
+  var dotsBox = document.getElementById("dots");
+  var cur = 0;
+  slides.forEach(function (s, i) {
+    var d = document.createElement("span");
+    d.onclick = function () { show(i); };
+    dotsBox.appendChild(d);
+  });
+  function show(i) {
+    cur = i;
+    slides.forEach(function (s, k) { s.classList.toggle("active", k === i); });
+    var ds = dotsBox.children;
+    for (var k = 0; k < ds.length; k++) ds[k].className = k === i ? "on" : "";
+  }
+  show(0);
+  setInterval(function () { show((cur + 1) % slides.length); }, 5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head"><div class="container"><h1 id="pageTitle">All Products</h1></div></div>
+
+<main class="container">
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <div>
+      <select id="sort">
+        <option value="">Sort: Default</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">No products found. Try another category or search.</div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+  var cat = getParam("cat");
+  var tag = getParam("tag");
+  var q = (getParam("q") || "").toLowerCase();
+
+  var title = "All Products";
+  if (cat) title = catName(cat) || "Products";
+  if (tag === "sale") title = "On Sale";
+  if (tag === "new") title = "New Arrivals";
+  if (q) title = 'Results for "' + q + '"';
+  document.getElementById("pageTitle").textContent = title;
+  document.title = title + " | " + SITE.name;
+
+  // filter chips
+  var chipHtml = '<a class="chip' + (!cat && !tag && !q ? " active" : "") + '" href="shop.html">All</a>';
+  chipHtml += '<a class="chip' + (tag === "sale" ? " active" : "") + '" href="shop.html?tag=sale">On Sale</a>';
+  chipHtml += '<a class="chip' + (tag === "new" ? " active" : "") + '" href="shop.html?tag=new">New</a>';
+  CATEGORIES.forEach(function (c) {
+    chipHtml += '<a class="chip' + (cat === c.id ? " active" : "") + '" href="shop.html?cat=' + c.id + '">' + esc(c.name) + '</a>';
+  });
+  document.getElementById("chips").innerHTML = chipHtml;
+
+  function render() {
+    var arr = PRODUCTS.filter(function (p) {
+      if (cat && p.cat !== cat) return false;
+      if (tag && p.tag !== tag) return false;
+      if (q) {
+        var hay = (p.name + " " + (p.brand || "") + " " + catName(p.cat)).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    var s = document.getElementById("sort").value;
+    if (s === "low") arr.sort(function (a, b) { return a.price - b.price; });
+    if (s === "high") arr.sort(function (a, b) { return b.price - a.price; });
+    if (s === "name") arr.sort(function (a, b) { return a.name.localeCompare(b.name); });
+
+    document.getElementById("grid").innerHTML = arr.map(cardHtml).join("");
+    document.getElementById("empty").style.display = arr.length ? "none" : "block";
+  }
+  document.getElementById("sort").onchange = render;
+  render();
+</script>
+</body>
+</html>

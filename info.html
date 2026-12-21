@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head"><div class="container"><h1 id="pageTitle">Information</h1></div></div>
+
+<main class="container">
+  <div class="two">
+    <div class="side" id="side"></div>
+    <div class="content" id="body"></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script>
+  // EDIT the text below so it matches your real policies.
+  var PAGES = {
+    delivery: {
+      title: "Delivery Information",
+      body: [
+        "Write your delivery areas here.",
+        "Write the usual delivery time here, for example 2 to 4 working days.",
+        "Write your delivery charges here, or say if delivery is free above a certain amount."
+      ]
+    },
+    refund: {
+      title: "Refund and Return",
+      body: [
+        "Write how many days the customer has to ask for a return.",
+        "Explain the condition a product must be in to be returned.",
+        "Explain how a refund is paid back."
+      ]
+    },
+    warranty: {
+      title: "Warranty Policy",
+      body: [
+        "Write which products come with a warranty and for how long.",
+        "Explain how the customer can make a warranty claim."
+      ]
+    },
+    payment: {
+      title: "How to Pay",
+      body: [
+        "Write the payment methods you accept, for example cash on delivery or bank transfer.",
+        "Explain the steps: choose a product, tap Buy on WhatsApp, confirm the order with us and pay using your chosen method."
+      ]
+    }
+  };
+
+  var key = getParam("p");
+  if (!PAGES[key]) key = "delivery";
+
+  document.getElementById("pageTitle").textContent = PAGES[key].title;
+  document.title = PAGES[key].title + " | " + SITE.name;
+
+  var side = "";
+  Object.keys(PAGES).forEach(function (k) {
+    side += '<a class="' + (k === key ? "active" : "") + '" href="info.html?p=' + k + '">' + esc(PAGES[k].title) + '</a>';
+  });
+  document.getElementById("side").innerHTML = side;
+
+  document.getElementById("body").innerHTML =
+    "<h2>" + esc(PAGES[key].title) + "</h2>" +
+    PAGES[key].body.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
+</script>
+</body>
+</html>
