@@ -1,96 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waadi Tech</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waadi Tech | Latest gadgets, one tap away</title>
+<meta name="description" content="Waadi Tech - latest gadgets, order on WhatsApp, cash on delivery.">
+<style>
+:root{--ink:#111;--mut:#6b6b6b;--bg:#fff;--soft:#efefef;--acc:#e8a317;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+/* top bar */
+.top{background:var(--soft);font-size:12.5px;text-align:center;padding:8px 0;color:#333}
+/* header */
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #eee}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+.hd nav{display:flex;gap:26px;align-items:center}
+.hd nav a{font-size:14.5px}
+.hd nav a:hover,.ic:hover{color:var(--acc)}
+.logo{font-size:24px;letter-spacing:.32em;font-weight:500;text-align:center}
+.logo b{color:var(--acc);font-weight:600}
+.right{display:flex;gap:22px;justify-content:flex-end;align-items:center}
+.ic{position:relative;display:inline-flex}
+.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.cnt{position:absolute;top:-8px;right:-10px;font-size:11px;color:var(--acc);font-weight:700}
+.burger{display:none}
+/* hero */
+.hero{position:relative;height:520px;overflow:hidden;background:#222}
+.slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;transition:opacity .8s}
+.slide.on{opacity:1}
+.slide .wrap{width:100%;position:relative;z-index:2}
+.slide h1{font-weight:400;font-size:44px;line-height:1.15;color:#fff;max-width:420px;margin-bottom:18px}
+.slide p{color:#e6e6e6;margin-bottom:26px}
+.btn{display:inline-block;background:#fff;color:#111;padding:11px 26px;font-size:14px;border-radius:3px;transition:.2s}
+.btn:hover{background:var(--acc);color:#fff}
+.btn.dark{background:#111;color:#fff}.btn.dark:hover{background:var(--acc)}
+.art{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:46%;max-width:560px;z-index:1}
+.dots{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:8px;z-index:3}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
+.dots i.on{background:var(--acc)}
+/* sections */
+section{padding:70px 0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:30px}
+.sh h2{font-weight:400;font-size:28px}
+.sh a{font-size:14px;color:var(--mut);border-bottom:1px solid #ccc}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{background:var(--soft);aspect-ratio:1/1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:.25s;border-radius:2px}
+.cat:hover{background:#e4e4e4;transform:translateY(-3px)}
+.cat svg{width:92px;height:92px}
+.cat span{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card .im{background:var(--soft);aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card .im svg.p{width:58%;height:58%;transition:transform .35s}
+.card:hover .im svg.p{transform:scale(1.07)}
+.tag{position:absolute;top:12px;left:12px;background:#111;color:#fff;font-size:11px;padding:3px 9px;letter-spacing:.05em}
+.tag.sale{background:#d33}
+.add{position:absolute;left:12px;right:12px;bottom:-52px;background:var(--wa);color:#fff;padding:11px;text-align:center;font-size:13.5px;transition:.3s;border-radius:3px}
+.card:hover .add{bottom:12px}
+.meta{display:flex;justify-content:space-between;margin-top:12px;gap:8px}
+.meta .n{font-size:14.5px}
+.price{font-size:14.5px;margin-top:2px}
+.price s{color:var(--mut);margin-right:6px}
+.heart svg{width:18px;height:18px;stroke:#333;fill:none;stroke-width:1.6}
+.sale-band{background:#111;color:#fff;padding:60px 0}
+.sale-band .in{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.sale-band h2{font-weight:400;font-size:36px}
+.sale-band h2 span{color:var(--acc)}
+.sale-band p{color:#bbb;margin-top:8px}
+.brands{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;align-items:center}
+.brands div{background:var(--soft);height:84px;display:flex;align-items:center;justify-content:center;font-weight:600;letter-spacing:.12em;color:#555;font-size:15px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
+.feat svg{width:44px;height:44px;stroke:var(--acc);fill:none;stroke-width:1.5;margin-bottom:12px}
+.feat h3{font-weight:500;font-size:17px;margin-bottom:6px}
+.feat p{color:var(--mut);font-size:14px}
+footer{background:#f6f6f6;padding:56px 0 24px;margin-top:20px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h4{font-weight:500;margin-bottom:12px}
+footer li{list-style:none;color:var(--mut);margin-bottom:7px;font-size:14px}
+.copy{border-top:1px solid #e3e3e3;margin-top:36px;padding-top:18px;font-size:12.5px;color:var(--mut);text-align:center}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--wa);color:#fff;border-radius:50px;padding:13px 20px;display:flex;gap:9px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:14px}
+.wa-float svg{width:22px;height:22px;fill:#fff}
+/* cart drawer */
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:100%;height:100%;background:#fff;z-index:100;transition:.35s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+.drawer.open{right:0}
+.dh{padding:20px 24px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;font-size:18px}
+.db{flex:1;overflow:auto;padding:12px 24px}
+.li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f0f0;gap:10px}
+.li button{color:#d33;font-size:12px}
+.df{padding:20px 24px;border-top:1px solid #eee}
+.df .tot{display:flex;justify-content:space-between;margin-bottom:12px;font-weight:600}
+.df a{display:block;background:var(--wa);color:#fff;text-align:center;padding:13px;border-radius:3px}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+@media(max-width:900px){
+ .grid,.cats{grid-template-columns:repeat(2,1fr)}
+ .brands{grid-template-columns:repeat(3,1fr)}
+ .hd nav.l a{display:none}.burger{display:inline-flex!important}
+ .feat{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}
+ .hero{height:440px}.slide h1{font-size:32px}.art{opacity:.35;width:80%;right:-10%}
+ .wrap{padding:0 16px}.logo{font-size:19px}.right{gap:14px}.hide-m{display:none}
+}
+</style>
 </head>
 <body>
-<div id="site-header"></div>
 
-<main class="container">
+<div class="top">Cash on Delivery available &nbsp;•&nbsp; Order directly on WhatsApp</div>
 
-  <section class="hero" id="hero">
-    <div class="slide s1 active">
-      <h2>Latest gadgets, one tap away</h2>
-      <p>Browse the collection and order straight on WhatsApp.</p>
-      <a class="btn" href="shop.html">Shop Now</a>
-    </div>
-    <div class="slide s2">
-      <h2>New arrivals every week</h2>
-      <p>Fresh tech and accessories added regularly.</p>
-      <a class="btn" href="shop.html?tag=new">See New Arrivals</a>
-    </div>
-    <div class="slide s3">
-      <h2>Great deals on selected items</h2>
-      <p>Limited-time prices on popular products.</p>
-      <a class="btn" href="shop.html?tag=sale">View Sale</a>
-    </div>
-    <div class="dots" id="dots"></div>
-  </section>
-
-  <div class="sec-title"><h2>Shop by Category</h2></div>
-  <div class="cats" id="cats"></div>
-
-  <div class="sec-title"><h2>New Arrivals</h2><a href="shop.html?tag=new">View all</a></div>
-  <div class="grid" id="newGrid"></div>
-
-  <div class="features">
-    <div class="feat"><div class="ic">&#9989;</div><b>Quality Products</b><span>Carefully selected items</span></div>
-    <div class="feat"><div class="ic">&#128172;</div><b>Order on WhatsApp</b><span>Quick and personal</span></div>
-    <div class="feat"><div class="ic">&#128666;</div><b>Fast Delivery</b><span>Sent to your door</span></div>
-    <div class="feat"><div class="ic">&#128176;</div><b>Easy Payment</b><span>Cash on delivery and more</span></div>
+<header>
+ <div class="wrap hd">
+  <nav class="l">
+   <button class="ic burger" aria-label="menu" style="display:none"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+   <a href="#new">Shop</a><a href="#cats">Categories</a><a href="#brands">Brands</a><a href="#contact">Contact</a>
+  </nav>
+  <a href="#" class="logo">WAADI <b>TECH</b></a>
+  <div class="right">
+   <a class="ic hide-m" href="#new" aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+   <a class="ic hide-m" href="#sale">Sale</a>
+   <button class="ic" id="cartBtn" aria-label="cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="cnt" id="cnt">0</span></button>
   </div>
+ </div>
+</header>
 
-  <div class="sec-title"><h2>On Sale</h2><a href="shop.html?tag=sale">View all</a></div>
+<div class="hero" id="hero">
+ <div class="slide on" style="background:linear-gradient(120deg,#1b1b1b,#3a3a3a)">
+  <div class="wrap"><h1>Latest gadgets, one tap away</h1><p>Smartphones, audio, smart watches and more</p><a class="btn" href="#new">Shop Now</a></div>
+  <svg class="art" viewBox="0 0 300 260" fill="none"><rect x="90" y="20" width="110" height="210" rx="18" fill="#2c2c2c" stroke="#e8a317" stroke-width="3"/><rect x="99" y="38" width="92" height="170" rx="6" fill="#111"/><rect x="118" y="26" width="54" height="5" rx="2.5" fill="#555"/><circle cx="145" cy="120" r="30" stroke="#e8a317" stroke-width="3"/><path d="M130 120l11 11 20-24" stroke="#e8a317" stroke-width="4" stroke-linecap="round"/><rect x="215" y="120" width="60" height="60" rx="30" fill="#2c2c2c" stroke="#888" stroke-width="2"/><circle cx="245" cy="150" r="14" fill="#111"/></svg>
+ </div>
+ <div class="slide" style="background:linear-gradient(120deg,#142437,#27496d)">
+  <div class="wrap"><h1>Sound that moves with you</h1><p>Wireless earbuds &amp; headphones</p><a class="btn" href="#new">Audio</a></div>
+  <svg class="art" viewBox="0 0 300 260" fill="none"><path d="M70 150v-30a80 80 0 0 1 160 0v30" stroke="#e8a317" stroke-width="10" stroke-linecap="round"/><rect x="52" y="140" width="42" height="75" rx="18" fill="#2c4d73" stroke="#fff" stroke-width="3"/><rect x="206" y="140" width="42" height="75" rx="18" fill="#2c4d73" stroke="#fff" stroke-width="3"/></svg>
+ </div>
+ <div class="slide" style="background:linear-gradient(120deg,#2a1a12,#59331f)">
+  <div class="wrap"><h1>Big deals on smart tech</h1><p>Up to 30% off selected gadgets</p><a class="btn" href="#sale">View Sale</a></div>
+  <svg class="art" viewBox="0 0 300 260" fill="none"><rect x="105" y="30" width="90" height="12" rx="4" fill="#444"/><rect x="105" y="218" width="90" height="12" rx="4" fill="#444"/><rect x="85" y="55" width="130" height="150" rx="34" fill="#222" stroke="#e8a317" stroke-width="4"/><circle cx="150" cy="130" r="48" stroke="#777" stroke-width="2"/><path d="M150 130V98M150 130l22 12" stroke="#e8a317" stroke-width="4" stroke-linecap="round"/></svg>
+ </div>
+ <div class="dots"><i class="on"></i><i></i><i></i></div>
+</div>
+
+<section id="cats">
+ <div class="wrap">
+  <div class="sh"><h2>Shop by Category</h2></div>
+  <div class="cats" id="catGrid"></div>
+ </div>
+</section>
+
+<section id="new" style="padding-top:20px">
+ <div class="wrap">
+  <div class="sh"><h2>New Arrivals</h2><a href="#sale">View sale</a></div>
+  <div class="grid" id="newGrid"></div>
+ </div>
+</section>
+
+<div class="sale-band" id="sale">
+ <div class="wrap in">
+  <div><h2>Mega <span>Sale</span> is on</h2><p>Limited stock. Order on WhatsApp before it ends.</p></div>
+  <a class="btn" href="#saleGrid">Shop the Sale</a>
+ </div>
+</div>
+
+<section>
+ <div class="wrap">
+  <div class="sh"><h2>On Sale</h2></div>
   <div class="grid" id="saleGrid"></div>
+ </div>
+</section>
 
-  <div class="sec-title"><h2>Our Brands</h2></div>
-  <div class="brands" id="brands"></div>
+<section id="brands" style="padding-top:0">
+ <div class="wrap">
+  <div class="sh"><h2>Top Brands</h2></div>
+  <div class="brands">
+   <div>APPLE</div><div>SAMSUNG</div><div>XIAOMI</div><div>ANKER</div><div>JBL</div><div>SONY</div>
+  </div>
+ </div>
+</section>
 
-</main>
+<section style="padding-top:0">
+ <div class="wrap feat">
+  <div><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3.3-7L21 4v5h-5"/><path d="M12 8v4l3 2"/></svg><h3>Order on WhatsApp</h3><p>Pick your gadgets and send the order in one tap.</p></div>
+  <div><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><h3>Cash on Delivery</h3><p>Pay when your order arrives at your door.</p></div>
+  <div><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><h3>Genuine Products</h3><p>Quality gadgets from trusted brands.</p></div>
+ </div>
+</section>
 
-<div id="site-footer"></div>
+<footer id="contact">
+ <div class="wrap">
+  <div class="fg">
+   <div><div class="logo" style="text-align:left;font-size:20px;margin-bottom:12px">WAADI <b>TECH</b></div><p style="color:var(--mut);font-size:14px;max-width:280px">Latest gadgets, one tap away. Order on WhatsApp, pay on delivery.</p></div>
+   <div><h4>Shop</h4><ul><li>New Arrivals</li><li>Sale</li><li>Categories</li><li>Brands</li></ul></div>
+   <div><h4>Help</h4><ul><li>How to order</li><li>Cash on Delivery</li><li>Warranty</li></ul></div>
+   <div><h4>Contact</h4><ul><li>WhatsApp: <span class="wanum"></span></li><li>Email: info@waaditech.com</li></ul></div>
+  </div>
+  <div class="copy">© 2026 Waadi Tech. All rights reserved.</div>
+ </div>
+</footer>
 
-<script src="data.js"></script>
-<script src="layout.js"></script>
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.100-1.100.100-1.800-.100-.4-.1-1-.3-1.700-.6-3-1.300-4.900-4.300-5.100-4.500-.1-.2-1.200-1.600-1.200-3s.8-2.100 1-2.400c.3-.3.600-.3.800-.3h.6c.2 0 .4 0 .6.500l.8 2c.1.2.1.300 0 .5l-.3.500-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.4.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg>Order on WhatsApp</a>
+
+<aside class="drawer" id="drawer">
+ <div class="dh"><span>Your Order</span><button id="closeD">✕</button></div>
+ <div class="db" id="items"></div>
+ <div class="df"><div class="tot"><span>Total</span><span id="total">AED 0</span></div><a id="sendWA" target="_blank" rel="noopener">Send order on WhatsApp</a></div>
+</aside>
+
 <script>
-  // categories
-  document.getElementById("cats").innerHTML = CATEGORIES.map(function (c) {
-    return '<a class="cat" href="shop.html?cat=' + c.id + '"><div class="ic">' + c.icon + '</div>' + esc(c.name) + '</a>';
-  }).join("");
+/* ====== EDIT THESE ====== */
+const WA_NUMBER = "971500000000";   // your WhatsApp number, country code first, no + or spaces
+const CUR = "AED";                  // currency label
+/* ======================== */
 
-  // product rows
-  function fill(id, tag, max) {
-    var list = PRODUCTS.filter(function (p) { return p.tag === tag; }).slice(0, max);
-    document.getElementById(id).innerHTML = list.map(cardHtml).join("");
-  }
-  fill("newGrid", "new", 4);
-  fill("saleGrid", "sale", 4);
+const ICONS={
+ phone:'<svg class="p" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="3"><rect x="30" y="8" width="40" height="84" rx="8" fill="#fff"/><rect x="35" y="16" width="30" height="62" rx="2" fill="#dcdcdc" stroke="none"/><circle cx="50" cy="85" r="3" fill="#222" stroke="none"/><circle cx="43" cy="22" r="3" fill="#e8a317" stroke="none"/></svg>',
+ buds:'<svg class="p" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="3"><rect x="14" y="34" width="72" height="50" rx="16" fill="#fff"/><path d="M14 52h72"/><circle cx="50" cy="40" r="3" fill="#e8a317" stroke="none"/><path d="M34 34V20a6 6 0 0 1 12 0M54 34V20a6 6 0 0 1 12 0"/></svg>',
+ watch:'<svg class="p" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="3"><rect x="36" y="4" width="28" height="18" rx="3" fill="#ccc"/><rect x="36" y="78" width="28" height="18" rx="3" fill="#ccc"/><rect x="24" y="22" width="52" height="56" rx="14" fill="#fff"/><path d="M50 36v14l10 6" stroke="#e8a317" stroke-width="4" stroke-linecap="round"/></svg>',
+ charger:'<svg class="p" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="3"><rect x="28" y="30" width="44" height="52" rx="8" fill="#fff"/><path d="M40 30V14M60 30V14" stroke-width="5" stroke-linecap="round"/><path d="M54 42l-10 16h10l-4 14 12-18H52z" fill="#e8a317" stroke="none"/></svg>',
+ speaker:'<svg class="p" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="3"><rect x="20" y="22" width="60" height="56" rx="14" fill="#fff"/><circle cx="50" cy="54" r="16" fill="#ddd"/><circle cx="50" cy="54" r="5" fill="#e8a317" stroke="none"/><circle cx="50" cy="32" r="3" fill="#222"/></svg>',
+ laptop:'<svg class="p" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="3"><rect x="20" y="22" width="60" height="42" rx="4" fill="#fff"/><rect x="26" y="28" width="48" height="30" fill="#dcdcdc" stroke="none"/><path d="M10 72h80l-6 8H16z" fill="#fff"/></svg>',
+ cam:'<svg class="p" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="3"><rect x="12" y="30" width="76" height="50" rx="8" fill="#fff"/><circle cx="50" cy="55" r="17" fill="#ddd"/><circle cx="50" cy="55" r="7" fill="#e8a317" stroke="none"/><path d="M34 30l5-9h22l5 9"/></svg>',
+ power:'<svg class="p" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="3"><rect x="26" y="14" width="48" height="72" rx="10" fill="#fff"/><rect x="34" y="24" width="32" height="8" rx="2" fill="#dcdcdc" stroke="none"/><circle cx="42" cy="46" r="3" fill="#e8a317" stroke="none"/><circle cx="52" cy="46" r="3" fill="#ccc" stroke="none"/><circle cx="62" cy="46" r="3" fill="#ccc" stroke="none"/></svg>'
+};
+const CATS=[["Smartphones","phone"],["Audio","buds"],["Smart Watches","watch"],["Accessories","charger"]];
+/* Sample products - replace names/prices with yours */
+const NEW=[
+ {n:"Smartphone Pro 5G",p:1499,i:"phone",t:"NEW"},
+ {n:"Wireless Earbuds",p:149,i:"buds",t:"NEW"},
+ {n:"Smart Watch Series",p:299,i:"watch",t:"NEW"},
+ {n:"Fast Charger 65W",p:79,i:"charger"},
+ {n:"Bluetooth Speaker",p:199,i:"speaker",t:"NEW"},
+ {n:"Ultrabook 14\"",p:2899,i:"laptop"},
+ {n:"Action Camera 4K",p:499,i:"cam"},
+ {n:"Power Bank 20000mAh",p:119,i:"power"}
+];
+const SALE=[
+ {n:"Wireless Earbuds Lite",p:99,o:149,i:"buds"},
+ {n:"Smart Band",p:129,o:199,i:"watch"},
+ {n:"Mini Speaker",p:89,o:129,i:"speaker"},
+ {n:"Power Bank 10000mAh",p:69,o:99,i:"power"}
+];
+const $=s=>document.querySelector(s);
+const heart='<span class="heart"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.500-9 9-9 9z"/></svg></span>';
+function card(x,k){return `<div class="card"><div class="im">${x.t?`<span class="tag">${x.t}</span>`:''}${x.o?`<span class="tag sale">SALE</span>`:''}${ICONS[x.i]}<button class="add" data-k="${k}">+ Add to order</button></div><div class="meta"><div><div class="n">${x.n}</div><div class="price">${x.o?`<s>${CUR} ${x.o}</s>`:''}${CUR} ${x.p}</div></div>${heart}</div></div>`}
+$("#catGrid").innerHTML=CATS.map(c=>`<a class="cat" href="#new">${ICONS[c[1]].replace('class="p"','')}<span>${c[0]}</span></a>`).join('');
+$("#newGrid").innerHTML=NEW.map((x,i)=>card(x,'n'+i)).join('');
+$("#saleGrid").innerHTML=SALE.map((x,i)=>card(x,'s'+i)).join('');
+const all={};NEW.forEach((x,i)=>all['n'+i]=x);SALE.forEach((x,i)=>all['s'+i]=x);
 
-  // brands
-  document.getElementById("brands").innerHTML = SITE.brands.map(function (b) {
-    return '<div class="brand-chip">' + esc(b) + '</div>';
-  }).join("");
+let cart=[];
+function render(){
+ $("#cnt").textContent=cart.length;
+ $("#items").innerHTML=cart.length?cart.map((x,i)=>`<div class="li"><span>${x.n}<br><small style="color:#777">${CUR} ${x.p}</small></span><button data-r="${i}">Remove</button></div>`).join(''):'<div class="empty">Your order is empty.</div>';
+ const t=cart.reduce((a,b)=>a+b.p,0);$("#total").textContent=CUR+" "+t;
+ const msg="Hello Waadi Tech, I would like to order:\n"+cart.map(x=>"- "+x.n+" ("+CUR+" "+x.p+")").join("\n")+"\nTotal: "+CUR+" "+t+"\nPayment: Cash on Delivery";
+ $("#sendWA").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(cart.length?msg:"Hello Waadi Tech");
+}
+document.addEventListener("click",e=>{
+ const a=e.target.closest(".add");if(a){cart.push(all[a.dataset.k]);render();$("#drawer").classList.add("open")}
+ const r=e.target.closest("[data-r]");if(r){cart.splice(+r.dataset.r,1);render()}
+});
+$("#cartBtn").onclick=()=>$("#drawer").classList.add("open");
+$("#closeD").onclick=()=>$("#drawer").classList.remove("open");
+$("#waFloat").href="https://wa.me/"+WA_NUMBER;
+document.querySelectorAll(".wanum").forEach(e=>e.textContent="+"+WA_NUMBER);
+render();
 
-  // slider
-  var slides = document.querySelectorAll(".slide");
-  var dotsBox = document.getElementById("dots");
-  var cur = 0;
-  slides.forEach(function (s, i) {
-    var d = document.createElement("span");
-    d.onclick = function () { show(i); };
-    dotsBox.appendChild(d);
-  });
-  function show(i) {
-    cur = i;
-    slides.forEach(function (s, k) { s.classList.toggle("active", k === i); });
-    var ds = dotsBox.children;
-    for (var k = 0; k < ds.length; k++) ds[k].className = k === i ? "on" : "";
-  }
-  show(0);
-  setInterval(function () { show((cur + 1) % slides.length); }, 5000);
+/* hero slider */
+const sl=[...document.querySelectorAll(".slide")],dt=[...document.querySelectorAll(".dots i")];let cur=0;
+function go(n){sl[cur].classList.remove("on");dt[cur].classList.remove("on");cur=(n+sl.length)%sl.length;sl[cur].classList.add("on");dt[cur].classList.add("on")}
+dt.forEach((d,i)=>d.onclick=()=>go(i));setInterval(()=>go(cur+1),5500);
 </script>
 </body>
 </html>
